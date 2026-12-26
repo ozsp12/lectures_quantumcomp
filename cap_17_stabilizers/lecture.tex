@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 17: Stabilizer formalism}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Pauli groups, syndrome tables, logical operators and code-dependent transversal gates.
+
+The migrated experiments are exploratory and code-dependent; they are not a proof of fault tolerance.
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Transversal gates error injection}
+\noindent\textbf{Companion script:} \texttt{transversal\_gates\_error\_injection.py}.
+
+
+\end{document}

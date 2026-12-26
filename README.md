@@ -1,46 +1,58 @@
 # Quantum Computing
 
-Educational and research notebooks on classical logic, linear algebra, quantum circuits, Qiskit simulation, quantum error correction, and Bayesian networks.
+University-level lectures on quantum computation and information, from mathematical foundations to algorithms, error correction and applications. The course combines analytic derivations with standalone Python experiments and independent numerical checks.
 
-The original notebooks are preserved exactly under `codes_obsolete/`. Reviewed notebooks under `codes/` use English Markdown, comments, labels, and filenames. Their historical outputs were cleared so that displayed results cannot be confused with a fresh execution.
+**[Course syllabus (PDF)](syllabus.pdf)** · [LaTeX source](syllabus.tex) · [Bibliography](REFERENCES.md)
 
-## Repository structure
+## Curriculum
 
-| Path | Contents |
-| --- | --- |
-| [`codes/`](codes/) | Reviewed English notebooks organized by subject. |
-| [`codes_obsolete/`](codes_obsolete/) | Exact archival copies of every original notebook. |
-| [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md) | File-by-file technical inspection and limitations. |
-| [`references/`](references/) | Reference files retained from the original repository. |
-| [`REFERENCES.md`](REFERENCES.md) | Canonical books, foundational papers, reviews, and primary software references. |
+| Chapter | Subject | Status |
+| --- | --- | --- |
+| 01 | [Classical and reversible computing](cap_01_classical_computing/) | Migrated |
+| 02 | [Complex vector spaces](cap_02_vector_spaces/) | Migrated |
+| 03 | [Operators and tensor products](cap_03_tensor_products/) | Migrated |
+| 04 | [Postulates of quantum mechanics](cap_04_quantum_mechanics/) | Planned |
+| 05 | [Qubits and the Bloch sphere](cap_05_qubits/) | Migrated |
+| 06 | [Quantum gates and circuits](cap_06_quantum_circuits/) | Migrated |
+| 07 | [Entanglement and Bell inequalities](cap_07_entanglement/) | Migrated |
+| 08 | [Teleportation and superdense coding](cap_08_quantum_protocols/) | Planned |
+| 09 | [Deutsch and Deutsch–Jozsa algorithms](cap_09_deutsch_jozsa/) | Planned |
+| 10 | [Bernstein–Vazirani and Simon algorithms](cap_10_bernstein_vazirani_simon/) | Planned |
+| 11 | [Quantum Fourier transform and phase estimation](cap_11_qft_qpe/) | Planned |
+| 12 | [Shor and Grover algorithms](cap_12_shor_grover/) | Planned |
+| 13 | [Quantum computational complexity](cap_13_complexity/) | Planned |
+| 14 | [Density matrices and quantum channels](cap_14_density_matrices/) | Planned |
+| 15 | [Decoherence and noise models](cap_15_quantum_noise/) | Planned |
+| 16 | [Shor and Steane codes](cap_16_quantum_error_correction/) | Migrated |
+| 17 | [Stabilizer formalism](cap_17_stabilizers/) | Migrated |
+| 18 | [Surface codes and fault tolerance](cap_18_fault_tolerance/) | Planned |
+| 19 | [Simulation of physical systems](cap_19_quantum_simulation/) | Planned |
+| 20 | [VQE and QAOA](cap_20_variational_algorithms/) | Planned |
+| 21 | [Quantum machine learning](cap_21_quantum_ml/) | Planned |
+| 22 | [Quantum probabilistic graphical models](cap_22_quantum_graphical_models/) | Migrated |
+| 23 | [Hardware and quantum architectures](cap_23_quantum_hardware/) | Planned |
+| 24 | [Quantum and post-quantum cryptography](cap_24_quantum_cryptography/) | Planned |
 
-## Contents
 
-- **Classical computing:** Boolean logic, truth tables, and classical gates.
-- **Linear algebra:** vectors, matrices, tensor products, inner products, polarization states, and Bloch-sphere representations.
-- **Quantum circuits:** Pauli, Hadamard, rotation, and controlled-NOT gates; statevectors; measurement; and finite-shot simulation.
-- **Quantum error correction:** repetition-code examples, Shor-code experiments, stabilizers, syndrome extraction, transversal gates, and injected Pauli errors.
-- **Probabilistic models:** classical Bayesian-network construction and inference. The corresponding notebook is not a quantum Bayesian-network implementation; the distinction is documented explicitly.
+## Computational workflow
 
-## Installation
+Each developed chapter contains a LaTeX lecture and standalone Python scripts. Historical notebook text and computation have been migrated; the archived source remains available in [archive/pre-course-restructure](https://github.com/ozsp12/lectures_quantumcomp/tree/archive/pre-course-restructure).
 
-Create a dedicated Python environment and install the packages required by the notebook you intend to run. The principal dependencies are:
+Create an isolated environment (Python 3.11 or 3.12 recommended):
 
 ```bash
-python -m pip install numpy pandas matplotlib qiskit qiskit-aer pgmpy networkx schemdraw pyzx
+python -m venv .venv
+# Activate .venv before proceeding (source .venv/bin/activate on Unix).
+python -m pip install -r requirements.txt
+python -m compileall -q cap_*
+python -m unittest discover -s tests
 ```
 
-Qiskit APIs change over time. The reviewed notebooks preserve the original computational logic and should be tested against a pinned environment before being used as reproducible research artifacts.
+Activate the virtual environment first. Run individual scripts from the relevant chapter. Dependencies are a proposed compatibility baseline; the migrated exploratory experiments have not all been executed against it. Where applicable, generated files belong to `artifacts/`; preserved figures belong to `assets/`.
 
-## Execution and validation
+## Migration and validation
 
-Open the notebooks in JupyterLab and execute cells sequentially. Statevector calculations must occur before measurement unless the notebook intentionally models measurement. Qiskit displays multi-qubit basis states using little-endian register conventions; always state the adopted ket ordering when comparing circuit diagrams, statevectors, and matrices.
-
-All reviewed and archived notebooks were validated as notebook JSON. This structural validation does not certify the mathematical correctness of every circuit or error-correction claim. See [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md).
-
-## References
-
-The curated bibliography in [`REFERENCES.md`](REFERENCES.md) starts with standard texts by Nielsen and Chuang, Watrous, Wilde, Mermin, and Kitaev–Shen–Vyalyi, then covers foundational algorithms, error correction, NISQ methods, quantum Bayesian networks, and Qiskit.
+See [migration log](docs/MIGRATION.md) and [prior code review](docs/CODE_REVIEW.md). No Jupyter notebooks remain in the active curriculum. The historical branch preserves exact original files and prior notebook outputs. Planned chapters intentionally contain scope and status only.
 
 ## Author
 

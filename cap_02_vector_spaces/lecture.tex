@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 02: Complex vector spaces}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Linear spaces, bases, complex inner products, norms and orthogonality.
+
+
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Vector operations}
+\noindent\textbf{Companion script:} \texttt{vector\_operations.py}.
+\subsection{Requirements}\label{vector_operations-1-requirements}
+
+\subsection{Vector Addition}\label{vector_operations-3-vector-addition}
+
+Vector addition combines two vectors component-wise. It is commonly used in machine learning for gradient updates or geometric vector operations.
+
+\[\mathbf{u} + \mathbf{v} =  
+\begin{bmatrix}  
+u_1 \\  
+u_2 \\  
+\vdots \\  
+u_n  
+\end{bmatrix}  
++  
+\begin{bmatrix}  
+v_1 \\  
+v_2 \\  
+\vdots \\  
+v_n  
+\end{bmatrix}  
+=  
+\begin{bmatrix}  
+u_1 + v_1 \\  
+u_2 + v_2 \\  
+\vdots \\  
+u_n + v_n  
+\end{bmatrix}\]
+
+\subsubsection{Visualization}\label{vector_operations-5-visualization}
+
+Render the current mathematical object, circuit, or numerical result.
+
+\subsection{Scalar Multiplication of a Vector}\label{vector_operations-7-scalar-multiplication-of-a-vector}
+
+Scalar multiplication scales each component of a vector by the same scalar. It is used in scaling gradients or controlling vector magnitudes.
+
+\[\alpha \mathbf{v} = \alpha  
+\begin{bmatrix}  
+v_1 \\  
+v_2 \\  
+\vdots \\  
+v_n  
+\end{bmatrix}  
+=  
+\begin{bmatrix}  
+\alpha v_1 \\  
+\alpha v_2 \\  
+\vdots \\  
+\alpha v_n  
+\end{bmatrix}\]
+
+\subsubsection{Visualization}\label{vector_operations-9-visualization}
+
+Render the current mathematical object, circuit, or numerical result.
+
+\subsection{Dot Product}\label{vector_operations-11-dot-product}
+
+The dot product calculates a scalar representing the magnitude of the projection of one vector onto another. It is widely used in ML for similarity measures or linear operations.
+
+\[\mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^{n} u_i v_i = u_1 v_1 + u_2 v_2 + \dots + u_n v_n\]
+
+\subsection{Cross Product}\label{vector_operations-13-cross-product}
+
+The cross product generates a vector perpendicular to two input vectors in 3D space. It is commonly used in physics and computer graphics.
+
+\[\mathbf{u} \times \mathbf{v} =
+\begin{vmatrix} 
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\ 
+u_1 & u_2 & u_3 \\ 
+v_1 & v_2 & v_3 
+\end{vmatrix} = (u_2 v_3 - u_3 v_2, u_1 v_3 - u_3 v_1, u_1 v_2 - u_2 v_1)\]
+
+\subsubsection{Visualization}\label{vector_operations-15-visualization}
+
+Render the current mathematical object, circuit, or numerical result.
+
+\subsection{Norm of a Vector (Euclidean)}\label{vector_operations-17-norm-of-a-vector-euclidean}
+
+The \textbf{Euclidean norm} measures the magnitude (length) of a vector. It is useful in optimization and distance computations in ML.
+
+\[||\mathbf{v}|| = \sqrt{\sum_{i=1}^{n} v_i^2} = \sqrt{ v_1^2 + v_2^2 + \dots + v_n^2 }\]
+
+\subsection{Orthogonality Condition}\label{vector_operations-21-orthogonality-condition}
+
+Two vectors are \textbf{orthogonal} if their \textbf{dot product} is \textbf{zero}. This condition is critical in linear algebra and ML for understanding \textbf{independence} and \textbf{basis construction}.
+
+\[\mathbf{u} \cdot \mathbf{v} = 0\]
+
+\textbf{Example:} If
+
+\[\mathbf{u} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \quad
+\mathbf{v} = \begin{bmatrix} -2 \\ 1 \end{bmatrix},\]
+
+then
+
+\[\mathbf{u} \cdot \mathbf{v} = 1 \cdot (-2) + 2 \cdot 1 = 0,\]
+
+confirming orthogonality.
+
+\subsubsection{Visualization}\label{vector_operations-23-visualization}
+
+Render the current mathematical object, circuit, or numerical result.
+
+
+\end{document}

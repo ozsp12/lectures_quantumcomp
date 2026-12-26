@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 01: Classical and reversible computing}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Boolean algebra, truth tables, logic gates, reversible maps and Toffoli gates.
+
+
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Classical logic gates extended}
+\noindent\textbf{Companion script:} \texttt{classical\_logic\_gates\_extended.py}.
+\subsection{Functions}\label{classical_logic_gates_extended-1-functions}
+
+\begin{figure}
+\centering
+\includegraphics{assets/classgates01.png}
+\caption{Local Image}
+\end{figure}
+
+\subsection{Classical logic gates}\label{classical_logic_gates_extended-17-classical-logic-gates}
+
+\subsubsection{Portas simples}\label{classical_logic_gates_extended-39-portas-simples}
+
+\subsubsection{Examples}\label{classical_logic_gates_extended-53-examples}
+
+\subsubsection{Visualization}\label{classical_logic_gates_extended-55-visualization}
+
+Render the current mathematical object, circuit, or numerical result.
+
+\subsection{Cirtuito 1: (a AND b) OR (NOT c)}\label{classical_logic_gates_extended-59-cirtuito-1-a-and-b-or-not-c}
+
+
+
+
+\section{Intro classical gates}
+\noindent\textbf{Companion script:} \texttt{intro\_classical\_gates.py}.
+\subsection{Requirements}\label{intro_classical_gates-1-requirements}
+
+\subsection{Introduction}\label{intro_classical_gates-3-introduction}
+
+\subsection{Introduction to Classical Logic Gates}\label{intro_classical_gates-4-introduction-to-classical-logic-gates}
+
+Classical logic gates are the fundamental building blocks of digital circuits. They are used in various electronic devices and computing systems to perform basic logical operations. Each gate processes one or more binary inputs (0 or 1) to produce a single binary output. Understanding these gates is crucial for anyone studying electronics, computer engineering, or computer science. The most common classical logic gates are:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{NOT Gate}: A unary gate that inverts the input.
+\item
+  \textbf{AND Gate}: Outputs 1 only if all inputs are 1.
+\item
+  \textbf{OR Gate}: Outputs 1 if at least one input is 1.
+\item
+  \textbf{XOR Gate}: Outputs 1 only if the inputs are different.
+\item
+  \textbf{NAND Gate}: The inverse of AND Gate.
+\item
+  \textbf{NOR Gate}: The inverse of OR Gate.
+\item
+  \textbf{XNOR Gate}: The inverse of XOR Gate.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{assets/classgates01.png}
+\caption{Local Image}
+\end{figure}
+
+\subsection{Functions}\label{intro_classical_gates-6-functions}
+
+\subsubsection{Classic gates}\label{intro_classical_gates-7-classic-gates}
+
+\subsubsection{results class gates}\label{intro_classical_gates-9-results-class-gates}
+
+\subsection{Classical gates}\label{intro_classical_gates-11-classical-gates}
+
+
+\end{document}

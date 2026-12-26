@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 16: Shor and Steane codes}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Repetition codes, nine-qubit Shor code, seven-qubit Steane code, recovery and logical fidelity.
+
+
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Shor code pauli errors}
+\noindent\textbf{Companion script:} \texttt{shor\_code\_pauli\_errors.py}.
+\subsubsection{Error syndrome}\label{shor_code_pauli_errors-3-error-syndrome}
+
+Define or measure stabilizers used to diagnose an encoded Pauli error.
+
+\subsubsection{Error syndrome}\label{shor_code_pauli_errors-5-error-syndrome}
+
+Define or measure stabilizers used to diagnose an encoded Pauli error.
+
+\subsubsection{Simulation}\label{shor_code_pauli_errors-7-simulation}
+
+Transpile the circuit for the selected simulator and execute the resulting experiment.
+
+\subsubsection{Shor-code experiment}\label{shor_code_pauli_errors-9-shor-code-experiment}
+
+Prepare and test the nine-qubit Shor error-correcting code.
+
+\subsubsection{Measurement and counts}\label{shor_code_pauli_errors-11-measurement-and-counts}
+
+Measure the circuit or inspect the finite-shot outcome distribution.
+
+
+\end{document}

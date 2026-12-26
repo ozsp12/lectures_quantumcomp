@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 03: Operators and tensor products}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Matrices, adjoints, eigenvalues, spectral decomposition, Kronecker products and Pauli algebra.
+
+The Pauli exercise originally contained no executable statements; a short numerical verification has been added.
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Matrix operations}
+\noindent\textbf{Companion script:} \texttt{matrix\_operations.py}.
+\subsection{Matrix Addition}\label{matrix_operations-0-matrix-addition}
+
+Matrix addition combines two matrices element-wise. It is used in ML for updating weights and biases or aggregating data.
+
+\[\mathbf{A} + \mathbf{B} =
+\begin{bmatrix} 
+a_{11} & a_{12} \\ 
+a_{21} & a_{22} 
+\end{bmatrix} 
++
+\begin{bmatrix} 
+b_{11} & b_{12} \\ 
+b_{21} & b_{22} 
+\end{bmatrix} 
+=
+\begin{bmatrix} 
+a_{11} + b_{11} & a_{12} + b_{12} \\ 
+a_{21} + b_{21} & a_{22} + b_{22} 
+\end{bmatrix}\]
+
+\subsection{Matrix Scalar Multiplication}\label{matrix_operations-2-matrix-scalar-multiplication}
+
+Scaling a matrix by a scalar is useful in ML for adjusting \textbf{learning rates} or \textbf{normalization}.
+
+\[\alpha \mathbf{A} = \alpha 
+\begin{bmatrix} 
+a_{11} & a_{12} \\ 
+a_{21} & a_{22} 
+\end{bmatrix} 
+=
+\begin{bmatrix} 
+\alpha a_{11} & \alpha a_{12} \\ 
+\alpha a_{21} & \alpha a_{22} 
+\end{bmatrix}\]
+
+\subsection{Matrix-Vector Multiplication}\label{matrix_operations-4-matrix-vector-multiplication}
+
+Matrix-vector multiplication transforms a vector using a \textbf{linear transformation} defined by the matrix. It is \textbf{fundamental} in ML for applying \textbf{weights to inputs}.
+
+\[\mathbf{A} \mathbf{v} =
+\begin{bmatrix} 
+a_{11} & a_{12} \\ 
+a_{21} & a_{22} 
+\end{bmatrix} 
+\begin{bmatrix} 
+v_1 \\ 
+v_2 
+\end{bmatrix} 
+=
+\begin{bmatrix} 
+a_{11} v_1 + a_{12} v_2 \\ 
+a_{21} v_1 + a_{22} v_2 
+\end{bmatrix}\]
+
+\subsection{Matrix-Vector Multiplication}\label{matrix_operations-6-matrix-vector-multiplication}
+
+Matrix-vector multiplication is a fundamental operation in linear algebra where a matrix \(\mathbf{A}\) transforms a vector \(\mathbf{v}\) into another vector \(\mathbf{b}\). This operation is widely used in machine learning, physics, computer graphics, and engineering. The multiplication of an \(n \times m\) matrix \(\mathbf{A}\) with an \(m\)-dimensional vector \(\mathbf{v}\) results in an \(n\)-dimensional output vector \(\mathbf{b}\):
+
+\[\mathbf{A} \mathbf{v} =
+\begin{bmatrix} 
+a_{11} & a_{12} & \dots & a_{1m} \\ 
+a_{21} & a_{22} & \dots & a_{2m} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+a_{n1} & a_{n2} & \dots & a_{nm} 
+\end{bmatrix} 
+\begin{bmatrix} 
+v_1 \\ 
+v_2 \\ 
+\vdots \\ 
+v_m
+\end{bmatrix} 
+=
+\begin{bmatrix} 
+a_{11} v_1 + a_{12} v_2 + \dots + a_{1m} v_m \\ 
+a_{21} v_1 + a_{22} v_2 + \dots + a_{2m} v_m \\ 
+\vdots \\ 
+a_{n1} v_1 + a_{n2} v_2 + \dots + a_{nm} v_m
+\end{bmatrix}\]
+
+This multiplication maps the input vector \(\mathbf{v}\) into a new space, transforming its direction and magnitude. - In machine learning, matrix-vector multiplication is used in linear regression, neural networks, and dimensionality reduction. - In physics, it represents linear transformations such as rotations, scalings, and projections. - In economics, it models systems of linear equations describing supply-demand relationships.
+
+\subsection{Matrix Multiplication}\label{matrix_operations-8-matrix-multiplication}
+
+Matrix multiplication combines two matrices, producing a resultant matrix that represents the composition of linear transformations. It is widely used in machine learning, neural networks, computer graphics, and scientific computing. The multiplication of an \(m \times n\) matrix \(\mathbf{A}\) with an \(n \times p\) matrix \(\mathbf{B}\) results in an \(m \times p\) matrix \(\mathbf{C}\), where each element \(c_{ij}\) is computed as:
+
+\[\mathbf{C} = \mathbf{A} \mathbf{B}, \quad c_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}\]
+
+Definition
+
+\[\mathbf{A} =
+\begin{bmatrix} 
+a_{11} & a_{12} & \dots & a_{1n} \\ 
+a_{21} & a_{22} & \dots & a_{2n} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+a_{m1} & a_{m2} & \dots & a_{mn} 
+\end{bmatrix}
+\quad
+\mathbf{B} =
+\begin{bmatrix} 
+b_{11} & b_{12} & \dots & b_{1p} \\ 
+b_{21} & b_{22} & \dots & b_{2p} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+b_{n1} & b_{n2} & \dots & b_{np} 
+\end{bmatrix}\]
+
+The resulting matrix \(\mathbf{C}\) is:
+
+\[\mathbf{C} =
+\begin{bmatrix} 
+c_{11} & c_{12} & \dots & c_{1p} \\ 
+c_{21} & c_{22} & \dots & c_{2p} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+c_{m1} & c_{m2} & \dots & c_{mp} 
+\end{bmatrix}\]
+
+where each element \(c_{ij}\) is given by:
+
+\[c_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}\]
+
+\subsection{Transpose of a Matrix}\label{matrix_operations-10-transpose-of-a-matrix}
+
+The transpose of a matrix flips it over its diagonal, exchanging rows with columns. It is used in machine learning for switching between data representations, optimizing computations, and ensuring correct dimensionality in operations. The transpose of a matrix \(\mathbf{A}\) is denoted as \(\mathbf{A}^T\) and is defined as:
+
+\[\mathbf{A}^T =
+\begin{bmatrix} 
+a_{11} & a_{12} & \dots & a_{1n} \\ 
+a_{21} & a_{22} & \dots & a_{2n} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+a_{m1} & a_{m2} & \dots & a_{mn} 
+\end{bmatrix}^T
+=
+\begin{bmatrix} 
+a_{11} & a_{21} & \dots & a_{m1} \\ 
+a_{12} & a_{22} & \dots & a_{m2} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+a_{1n} & a_{2n} & \dots & a_{mn} 
+\end{bmatrix}\]
+
+This means that the new matrix elements after transposition follow the rule:
+
+\[a'_{ij} = a_{ji}\]
+
+where each element in the transposed matrix is the \textbf{flipped counterpart} of the original matrix.
+
+\subsection{Determinant of a \(2 \times 2\) Matrix}\label{matrix_operations-12-determinant-of-a-mathplaceholder1end-matrix}
+
+The determinant measures the \textbf{scaling factor} of the transformation represented by a matrix. It is used to determine whether a matrix is \textbf{invertible} and plays a fundamental role in linear algebra, particularly in solving systems of equations, eigenvalues, and transformations. For a \textbf{\(2 \times 2\)} matrix \textbf{\(\mathbf{A}\)}, the determinant is computed as:
+
+\[\det(\mathbf{A}) =
+\begin{vmatrix} 
+a_{11} & a_{12} \\ 
+a_{21} & a_{22} 
+\end{vmatrix}
+= a_{11} a_{22} - a_{12} a_{21}\]
+
+\subsection{Higher order determinant}\label{matrix_operations-14-higher-order-determinant}
+
+The \textbf{determinant} of a square matrix \(\mathbf{A}\) is a scalar value that provides important information about the matrix. It describes properties such as \textbf{scaling factors, invertibility, and volume transformation} in linear algebra. The determinant plays a crucial role in \textbf{solving systems of linear equations, eigenvalue problems, and computing matrix inverses}. For a general \textbf{\(n \times n\) matrix}:
+
+\[\mathbf{A} =
+\begin{bmatrix} 
+a_{11} & a_{12} & \dots & a_{1n} \\ 
+a_{21} & a_{22} & \dots & a_{2n} \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+a_{n1} & a_{n2} & \dots & a_{nn} 
+\end{bmatrix}\]
+
+the determinant is defined recursively using the \textbf{Laplace expansion (cofactor expansion)}:
+
+\[\det(\mathbf{A}) = \sum_{j=1}^{n} (-1)^{1+j} a_{1j} \det(\mathbf{A}_{1j})\]
+
+where \(\mathbf{A}_{1j}\) is the \textbf{\((n-1) \times (n-1)\) submatrix} obtained by removing the first row and the \(j\)-th column from \(\mathbf{A}\).
+
+\textbf{Properties of the Determinant:} 1. \textbf{Singular Matrices}: If \(\det(\mathbf{A}) = 0\), the matrix is \textbf{singular} and does not have an inverse. 2. \textbf{Scaling Effect}: Multiplying a row of a matrix by a scalar \(k\) results in the determinant being multiplied by \(k\). 3. \textbf{Row Operations}: Swapping two rows changes the sign of the determinant. 4. \textbf{Triangular Matrices}: The determinant of a triangular (upper or lower) matrix is the \textbf{product of its diagonal elements}. 5. \textbf{Product Rule}: The determinant satisfies \(\det(\mathbf{A} \mathbf{B}) = \det(\mathbf{A}) \det(\mathbf{B})\) for any two square matrices of the same size.
+
+The determinant provides deep insights into the matrix structure, particularly in transformation geometry and differential equations, where it measures how much a transformation \textbf{scales} or \textbf{distorts} space.
+
+\subsection{Inverse of a \(2 \times 2\) Matrix}\label{matrix_operations-16-inverse-of-a-mathplaceholder3end-matrix}
+
+The inverse of a square matrix \(\mathbf{A}\), denoted as \(\mathbf{A}^{-1}\), is a matrix that satisfies:
+
+\[\mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I}\]
+
+where \(\mathbf{I}\) is the identity matrix. The inverse exists \textbf{only if} \(\det(\mathbf{A}) \neq 0\), meaning \(\mathbf{A}\) is invertible.
+
+For a \(2 \times 2\) matrix:
+
+\[\mathbf{A} =
+\begin{bmatrix} 
+a_{11} & a_{12} \\ 
+a_{21} & a_{22} 
+\end{bmatrix}\]
+
+its inverse is given by:
+
+\[\mathbf{A}^{-1} = \frac{1}{\det(\mathbf{A})} 
+\begin{bmatrix} 
+a_{22} & -a_{12} \\ 
+-a_{21} & a_{11} 
+\end{bmatrix}, \quad \text{where} \quad \det(\mathbf{A}) = a_{11}a_{22} - a_{12}a_{21} \neq 0\]
+
+\subsection{Cramer's Rule}\label{matrix_operations-18-cramers-rule}
+
+Cramer's Rule is a method for solving a system of linear equations \(\mathbf{A} \mathbf{x} = \mathbf{b}\) using determinants. It is applicable when \(\mathbf{A}\) is a square matrix and \(\det(\mathbf{A}) \neq 0\). The solution for each variable \(x_i\) is given by:
+
+\[x_i = \frac{\det(\mathbf{A}_i)}{\det(\mathbf{A})}, \quad \det(\mathbf{A}) \neq 0\]
+
+where \(\mathbf{A}_i\) is the matrix obtained by replacing the \(i\)-th column of \(\mathbf{A}\) with the vector \(\mathbf{b}\).
+
+\subsection{Inverse of a Square Matrix}\label{matrix_operations-22-inverse-of-a-square-matrix}
+
+The inverse of a square matrix \(\mathbf{A}\), denoted as \(\mathbf{A}^{-1}\), is a matrix that satisfies:
+
+\[\mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I}\]
+
+where \(\mathbf{I}\) is the identity matrix. The inverse exists \textbf{only if} \(\det(\mathbf{A}) \neq 0\), meaning \(\mathbf{A}\) is invertible.
+
+For a general \textbf{\(n \times n\)} matrix, the inverse is computed using the \textbf{adjugate matrix} and the \textbf{determinant}:
+
+\[\mathbf{A}^{-1} = \frac{1}{\det(\mathbf{A})} \operatorname{adj}(\mathbf{A})\]
+
+where \(\operatorname{adj}(\mathbf{A})\) is the \textbf{adjugate (or adjoint) matrix}, obtained by taking the \textbf{transpose of the cofactor matrix}.
+
+\subsection{Determinant of a Triangular Matrix}\label{matrix_operations-24-determinant-of-a-triangular-matrix}
+
+The determinant of a \textbf{triangular matrix} (either upper or lower) is \textbf{the product of its diagonal elements}:
+
+\[\det(\mathbf{A}) = \prod_{i=1}^{n} a_{ii}\]
+
+This property \textbf{simplifies determinant calculations} and is useful in \textbf{matrix decompositions}, such as LU decomposition.
+
+\subsection{Rank-Nullity Theorem}\label{matrix_operations-26-rank-nullity-theorem}
+
+The \textbf{Rank-Nullity Theorem} states that the sum of the \textbf{rank} (dimension of the column space) and \textbf{nullity} (dimension of the null space) of a matrix equals the number of columns:
+
+\[\operatorname{rank}(\mathbf{A}) + \operatorname{nullity}(\mathbf{A}) = n\]
+
+This theorem is fundamental in linear algebra for understanding solutions to systems of linear equations. The \textbf{rank} of a matrix is the number of \textbf{linearly independent columns}, while the \textbf{nullity} is the number of \textbf{linearly dependent columns}.
+
+\subsection{Hadamard (Elementwise) Product}\label{matrix_operations-28-hadamard-elementwise-product}
+
+The \textbf{Hadamard product} performs \textbf{elementwise multiplication} between two matrices. It is \textbf{not} the same as matrix multiplication but rather a \textbf{component-wise operation}, defined as:
+
+\[\mathbf{C} = \mathbf{A} \circ \mathbf{B} =
+\begin{bmatrix} 
+a_{11}b_{11} & a_{12}b_{12} \\ 
+a_{21}b_{21} & a_{22}b_{22} 
+\end{bmatrix}\]
+
+This operation is useful in \textbf{machine learning} for \textbf{feature-wise scaling, gating mechanisms in neural networks}, and \textbf{component-wise transformations}.
+
+\subsection{Outer Product}\label{matrix_operations-30-outer-product}
+
+The \textbf{outer product} generates a matrix by multiplying \textbf{every element of one vector} by \textbf{every element of another vector}. It is used in \textbf{tensor operations}, \textbf{machine learning}, and \textbf{constructing rank-1 matrices}.
+
+The outer product of two vectors \(\mathbf{u}\) and \(\mathbf{v}\) is defined as:
+
+\[\mathbf{C} = \mathbf{u} \otimes \mathbf{v} =
+\begin{bmatrix} 
+u_1 v_1 & u_1 v_2 & \dots & u_1 v_n \\ 
+u_2 v_1 & u_2 v_2 & \dots & u_2 v_n \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+u_m v_1 & u_m v_2 & \dots & u_m v_n
+\end{bmatrix}\]
+
+\subsection{Frobenius Norm}\label{matrix_operations-32-frobenius-norm}
+
+The \textbf{Frobenius norm} measures the \textbf{magnitude of a matrix} by summing the squares of all its elements. It is widely used in \textbf{optimization, numerical linear algebra, and machine learning}.
+
+The Frobenius norm of a matrix \(\mathbf{A}\) is defined as:
+
+\[||\mathbf{A}||_F = \sqrt{\sum_{i=1}^{m} \sum_{j=1}^{n} |a_{ij}|^2}\]
+
+This norm is equivalent to computing the \textbf{Euclidean norm} of the matrix \textbf{when flattened into a vector}.
+
+\subsection{Matrix Norm Inequality}\label{matrix_operations-34-matrix-norm-inequality}
+
+The \textbf{matrix norm inequality} states that the norm of a \textbf{matrix-vector product} is \textbf{bounded} by the product of the \textbf{matrix norm} and the \textbf{vector norm}:
+
+\[||\mathbf{A} \mathbf{x}|| \leq ||\mathbf{A}|| ||\mathbf{x}||\]
+
+This is a key property in \textbf{numerical linear algebra} and \textbf{machine learning} for \textbf{error analysis} and \textbf{stability of computations}.
+
+\subsection{Matrix Trace}\label{matrix_operations-36-matrix-trace}
+
+The \textbf{trace} of a matrix is the \textbf{sum of its diagonal elements}. It is widely used in \textbf{machine learning} for \textbf{loss functions}, \textbf{matrix transformations}, and \textbf{characterizing matrix properties}.
+
+The trace of a \textbf{square matrix} \(\mathbf{A}\) is defined as:
+
+\[\operatorname{Tr}(\mathbf{A}) = \sum_{i=1}^{n} a_{ii}\]
+
+where \(a_{ii}\) represents the \textbf{diagonal elements} of the matrix.
+
+\subsection{Trace of a Product}\label{matrix_operations-38-trace-of-a-product}
+
+The \textbf{trace of a product} of two matrices is \textbf{invariant under cyclic permutations}, meaning:
+
+\[\operatorname{Tr}(\mathbf{A} \mathbf{B}) = \operatorname{Tr}(\mathbf{B} \mathbf{A})\]
+
+This property is useful in \textbf{machine learning} for \textbf{simplifying gradients in matrix calculus}, especially in \textbf{optimization problems and deep learning}.
+
+\subsection{Block Matrix Multiplication}\label{matrix_operations-40-block-matrix-multiplication}
+
+\textbf{Block matrix multiplication} follows the same rules as \textbf{scalar matrix multiplication}, but each element is a \textbf{submatrix}. It is widely used in \textbf{large-scale computations, matrix decompositions, and parallel processing}.
+
+For two \textbf{partitioned matrices}:
+
+\[\mathbf{C} =
+\begin{bmatrix}
+\mathbf{A} & \mathbf{B} \\
+\mathbf{C} & \mathbf{D}
+\end{bmatrix}
+\begin{bmatrix}
+\mathbf{E} & \mathbf{F} \\
+\mathbf{G} & \mathbf{H}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\mathbf{A} \mathbf{E} + \mathbf{B} \mathbf{G} & \mathbf{A} \mathbf{F} + \mathbf{B} \mathbf{H} \\
+\mathbf{C} \mathbf{E} + \mathbf{D} \mathbf{G} & \mathbf{C} \mathbf{F} + \mathbf{D} \mathbf{H}
+\end{bmatrix}\]
+
+each block represents a \textbf{submatrix multiplication}.
+
+
+
+
+\section{Pauli matrices}
+\noindent\textbf{Companion script:} \texttt{pauli\_matrices.py}.
+\subsubsection{Linear operator}\label{pauli_matrices-1-linear-operator}
+
+Define or apply a matrix representation of a quantum operator.
+
+\[|+\rangle.\]
+
+\[|-\rangle.\]
+
+
+\end{document}

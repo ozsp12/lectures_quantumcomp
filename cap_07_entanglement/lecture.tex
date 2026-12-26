@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 07: Entanglement and Bell inequalities}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Schmidt decomposition, Bell states, separability, CHSH and correlations.
+
+
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Hadamard cnot example}
+\noindent\textbf{Companion script:} \texttt{hadamard\_cnot\_example.py}.
+\subsection{Hadamard and CNOT gates}\label{hadamard_cnot_example-1-hadamard-and-cnot-gates}
+
+\subsubsection{Measurement and counts}\label{hadamard_cnot_example-5-measurement-and-counts}
+
+Measure the circuit or inspect the finite-shot outcome distribution.
+
+\subsection{Detailed Explanation of the Code (Step by Step)}\label{hadamard_cnot_example-7-detailed-explanation-of-the-code-step-by-step}
+
+This Python function, \texttt{example\_hadamard()}, uses the Qiskit framework to create, simulate, and measure a \textbf{quantum circuit} with \textbf{two qubits}. Let's break it down in detail.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Step 1: Suppressing Logging Messages}\label{hadamard_cnot_example-7-step-1-suppressing-logging-messages}
+
+\begin{itemize}
+\tightlist
+\item
+  This sets the logging level for Qiskit to \texttt{WARNING}, meaning it suppresses lower-priority messages (\texttt{INFO}, \texttt{DEBUG}) and only displays important warnings/errors.
+\item
+  This helps keep the output cleaner.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Step 2: Creating a Quantum Circuit}\label{hadamard_cnot_example-9-step-2-creating-a-quantum-circuit}
+
+\begin{itemize}
+\tightlist
+\item
+  This initializes a \textbf{quantum circuit} (\texttt{qc}) with \textbf{2 qubits}.
+\item
+  Qubits are quantum bits that exist in a \textbf{superposition} of \(|0\rangle\) and \(|1\rangle\).
+\end{itemize}
+
+\subsubsection{Hadamard operation}\label{hadamard_cnot_example-11-hadamard-operation}
+
+Apply a Hadamard gate to create or recombine computational-basis amplitudes.
+
+\[|00\rangle = |0\rangle \otimes |0\rangle\]
+
+\subsubsection{Controlled-NOT operation}\label{hadamard_cnot_example-13-controlled-not-operation}
+
+Apply a controlled-NOT gate with an explicit control and target qubit.
+
+\subsubsection{Step 5: Measuring the Qubits}\label{hadamard_cnot_example-15-step-5-measuring-the-qubits}
+
+\begin{itemize}
+\tightlist
+\item
+  This measures \textbf{both qubits}.
+\item
+  Measurement collapses the quantum state into a \textbf{classical bit string} (either \texttt{00} or \texttt{11}).
+\end{itemize}
+
+Since we are in the \textbf{Bell state}:
+
+\[\frac{1}{\sqrt{2}} (|00\rangle + |11\rangle)\]
+
+\begin{itemize}
+\tightlist
+\item
+  We get \texttt{00} \textbf{50\% of the time}.
+\item
+  We get \texttt{11} \textbf{50\% of the time}.
+\item
+  We \textbf{never} get \texttt{01} or \texttt{10}, because the qubits are \textbf{entangled}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Step 6: Simulating the Quantum Circuit}\label{hadamard_cnot_example-17-step-6-simulating-the-quantum-circuit}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{AerSimulator()} is a \textbf{classical quantum simulator}.
+\item
+  It \textbf{mimics quantum hardware} on a classical computer.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{transpile()} \textbf{optimizes the quantum circuit} for a given backend (here, the simulator).
+\item
+  This is necessary to match the circuit with the simulator's capabilities.
+\end{itemize}
+
+\subsubsection{Step 7: Retrieving Measurement Results}\label{hadamard_cnot_example-21-step-7-retrieving-measurement-results}
+
+\begin{itemize}
+\tightlist
+\item
+  This returns a dictionary of results
+\item
+  This confirms that \textbf{50\% of the time we measure \texttt{00} and 50\% of the time we measure \texttt{11}}.
+\item
+  No occurrences of \texttt{01} or \texttt{10} (as expected in an entangled system).
+\item
+  The circuit is \textbf{executed 1000 times} (\texttt{shots=1000}).
+\item
+  The output consists of \textbf{measurement counts}, which represent how often each state appears.
+\end{itemize}
+
+\subsubsection{Step 8: Returning the Results}\label{hadamard_cnot_example-23-step-8-returning-the-results}
+
+\begin{itemize}
+\tightlist
+\item
+  This function \textbf{returns}:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{counts}: The number of times each measurement result occurred.
+  \item
+    \textbf{qc}: The quantum circuit itself.
+  \end{enumerate}
+\end{itemize}
+
+\subsubsection{Hadamard operation}\label{hadamard_cnot_example-27-hadamard-operation}
+
+Apply a Hadamard gate to create or recombine computational-basis amplitudes.
+
+\[H |0\rangle = \frac{1}{\sqrt{2}} (|0\rangle + |1\rangle)\]
+
+\[\frac{1}{\sqrt{2}} (|00\rangle + |10\rangle)\]
+
+\[\frac{1}{\sqrt{2}} (|00\rangle + |11\rangle)\]
+
+
+\end{document}

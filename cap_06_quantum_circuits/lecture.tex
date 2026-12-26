@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Chapter 06: Quantum gates and circuits}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Scope}
+Universal gates, controlled operations, circuit matrices, simulation and finite-shot sampling.
+
+
+
+\textit{Migration note:} The following sections retain the reviewed notebook narrative. Their equations and exploratory claims require independent verification. Original notebooks are available on the historical branch.
+
+\section{Quantum circuit example 01}
+\noindent\textbf{Companion script:} \texttt{quantum\_circuit\_example\_01.py}.
+\subsection{Step-by-step explanation}\label{quantum_circuit_example_01-4-step-by-step-explanation}
+
+\subsubsection{Statevector analysis}\label{quantum_circuit_example_01-7-statevector-analysis}
+
+Construct or inspect the statevector associated with the current unitary circuit.
+
+\[|\psi\rangle = |00\rangle\]
+
+\subsubsection{Visualization}\label{quantum_circuit_example_01-9-visualization}
+
+Render the current mathematical object, circuit, or numerical result.
+
+\subsubsection{Statevector analysis}\label{quantum_circuit_example_01-15-statevector-analysis}
+
+Construct or inspect the statevector associated with the current unitary circuit.
+
+\emph{The source contains an incomplete mathematical expression; consult the historical notebook.}
+
+\subsubsection{Circuit construction}\label{quantum_circuit_example_01-19-circuit-construction}
+
+Create or modify the quantum circuit and make the register structure explicit.
+
+\subsubsection{Hadamard operation}\label{quantum_circuit_example_01-21-hadamard-operation}
+
+Apply a Hadamard gate to create or recombine computational-basis amplitudes.
+
+\[\begin{aligned}|\psi_2\rangle &= (I \otimes H)\lvert 01\rangle \\\end{aligned}\]
+
+\[|\psi_2\rangle = \frac{\sqrt{2}}{2}\lvert 00\rangle-\]
+
+\subsubsection{Bloch-sphere visualization}\label{quantum_circuit_example_01-23-bloch-sphere-visualization}
+
+Visualize the single-qubit or reduced state on the Bloch sphere.
+
+\subsubsection{Circuit construction}\label{quantum_circuit_example_01-25-circuit-construction}
+
+Create or modify the quantum circuit and make the register structure explicit.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2895}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2105}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2895}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Antes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Depois}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Controle & Alvo & Controle & Alvo \\
+\(\lvert 0\rangle\) & \(\lvert 0\rangle\) & \(\lvert 0\rangle\) & \(\lvert 0\rangle\) \\
+\(\lvert 0\rangle\) & \(\lvert 1\rangle\) & \(\lvert 0\rangle\) & \(\lvert 1\rangle\) \\
+\(\lvert 1\rangle\) & \(\lvert 0\rangle\) & \(\lvert 1\rangle\) & \(\lvert 1\rangle\) \\
+\(\lvert 1\rangle\) & \(\lvert 1\rangle\) & \(\lvert 1\rangle\) & \(\lvert 0\rangle\) \\
+\end{longtable}
+
+\subsubsection{Hadamard operation}\label{quantum_circuit_example_01-27-hadamard-operation}
+
+Apply a Hadamard gate to create or recombine computational-basis amplitudes.
+
+\subsubsection{Bloch-sphere visualization}\label{quantum_circuit_example_01-29-bloch-sphere-visualization}
+
+Visualize the single-qubit or reduced state on the Bloch sphere.
+
+\subsubsection{Circuit construction}\label{quantum_circuit_example_01-31-circuit-construction}
+
+Create or modify the quantum circuit and make the register structure explicit.
+
+\subsubsection{Hadamard operation}\label{quantum_circuit_example_01-33-hadamard-operation}
+
+Apply a Hadamard gate to create or recombine computational-basis amplitudes.
+
+\subsubsection{Circuit construction}\label{quantum_circuit_example_01-35-circuit-construction}
+
+Create or modify the quantum circuit and make the register structure explicit.
+
+\subsubsection{Hadamard operation}\label{quantum_circuit_example_01-37-hadamard-operation}
+
+Apply a Hadamard gate to create or recombine computational-basis amplitudes.
+
+\subsubsection{Bloch-sphere visualization}\label{quantum_circuit_example_01-39-bloch-sphere-visualization}
+
+Visualize the single-qubit or reduced state on the Bloch sphere.
+
+
+
+
+\section{Cnot gate example}
+\noindent\textbf{Companion script:} \texttt{cnot\_gate\_example.py}.
+\subsubsection{Dependencies}\label{cnot_gate_example-1-dependencies}
+
+Import the numerical, visualization, and quantum-computing libraries used below.
+
+\subsubsection{Dependencies}\label{cnot_gate_example-3-dependencies}
+
+Import the numerical, visualization, and quantum-computing libraries used below.
+
+\[|00\cdots 0\rangle .\]
+
+\[|00\rangle = |0\rangle \otimes |0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}\]
+
+\subsubsection{Controlled-NOT operation}\label{cnot_gate_example-9-controlled-not-operation}
+
+Apply a controlled-NOT gate with an explicit control and target qubit.
+
+\subsubsection{Measurement and counts}\label{cnot_gate_example-11-measurement-and-counts}
+
+Measure the circuit or inspect the finite-shot outcome distribution.
+
+\subsubsection{Measurement and counts}\label{cnot_gate_example-13-measurement-and-counts}
+
+Measure the circuit or inspect the finite-shot outcome distribution.
+
+\subsubsection{Dependencies}\label{cnot_gate_example-15-dependencies}
+
+Import the numerical, visualization, and quantum-computing libraries used below.
+
+\[|00\rangle = |0\rangle \otimes |0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}\]
+
+\[|10\rangle = |1\rangle \otimes |0\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}\]
+
+\[|10\rangle = \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}\]
+
+\[|11\rangle = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}\]
+
+And you can work this out explicitly in matrix algebra as well:
+
+\[CNOT |10\rangle =
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 1 & 0
+\end{pmatrix}
+\begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix}
+=
+\begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+= |11\rangle\]
+
+
+
+
+\section{Quantum gates examples}
+\noindent\textbf{Companion script:} \texttt{quantum\_gates\_examples.py}.
+\subsection{Requirements}\label{quantum_gates_examples-1-requirements}
+
+\subsubsection{Circuit construction}\label{quantum_gates_examples-3-circuit-construction}
+
+Create or modify the quantum circuit and make the register structure explicit.
+
+
+
+
+\section{Simulating quantum circuit}
+\noindent\textbf{Companion script:} \texttt{simulating\_quantum\_circuit.py}.
+\subsection{Importing Required Libraries}\label{simulating_quantum_circuit-2-importing-required-libraries}
+
+The first step involves importing the necessary libraries from Qiskit and Matplotlib for visualization.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{QuantumCircuit}}: Used to define the quantum circuit.
+\item
+  \textbf{\texttt{transpile}}: Converts the circuit into an optimized form compatible with the backend simulator.
+\item
+  \textbf{\texttt{AerSimulator}}: A Qiskit Aer component that allows quantum circuit simulation.
+\item
+  \textbf{\texttt{plot\_histogram}}: A visualization tool to display the measurement results.
+\item
+  \textbf{\texttt{matplotlib.pyplot}}: Standard Python library for plotting graphs and figures.
+\end{itemize}
+
+\subsubsection{Circuit construction}\label{simulating_quantum_circuit-4-circuit-construction}
+
+Create or modify the quantum circuit and make the register structure explicit.
+
+\subsection{Visualizing the Quantum Circuit}\label{simulating_quantum_circuit-6-visualizing-the-quantum-circuit}
+
+\subsection{Simulating the Quantum Circuit}\label{simulating_quantum_circuit-10-simulating-the-quantum-circuit}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{AerSimulator()}}: Provides a high-performance quantum circuit simulation.
+\item
+  \textbf{\texttt{transpile(qc,\ simulator)}}: Converts the circuit into a form optimized for execution on the simulator.
+\item
+  \textbf{\texttt{simulator.run(compiled\_circuit).result()}}: Runs the circuit and retrieves the \textbf{measurement outcomes}.
+\end{itemize}
+
+\subsection{Extracting and Analyzing Measurement Results}\label{simulating_quantum_circuit-12-extracting-and-analyzing-measurement-results}
+
+\subsection{Visualizing the Measurement Results}\label{simulating_quantum_circuit-14-visualizing-the-measurement-results}
+
+\begin{itemize}
+\tightlist
+\item
+  A \textbf{bar chart} with two bars of approximately equal height, representing the probability of measuring \(|0\rangle\) and \(|1\rangle\).
+\end{itemize}
+
+\subsection{Applications}\label{simulating_quantum_circuit-16-applications}
+
+Quantum circuits such as the one demonstrated in this document have a wide range of applications in various fields, including:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Quantum Cryptography}: Secure communication methods, such as quantum key distribution (QKD), leverage quantum circuits for enhanced security.
+\item
+  \textbf{Quantum Machine Learning}: Quantum algorithms can improve machine learning techniques by providing exponential speedups in certain tasks.
+\item
+  \textbf{Optimization Problems}: Quantum algorithms like Grover's search help solve combinatorial optimization problems more efficiently than classical methods.
+\item
+  \textbf{Quantum Chemistry and Material Science}: Simulating molecular structures and reactions at a quantum level is significantly enhanced by quantum circuits.
+\item
+  \textbf{Finance and Risk Analysis}: Quantum computing offers improvements in Monte Carlo simulations, portfolio optimization, and risk analysis.
+\item
+  \textbf{Drug Discovery and Healthcare}: Quantum simulations assist in understanding protein folding, leading to advancements in drug discovery.
+\end{enumerate}
+
+These applications demonstrate the transformative potential of quantum computing in solving problems beyond classical computational capabilities.
+
+\subsection{Conclusion}\label{simulating_quantum_circuit-17-conclusion}
+
+This experiment demonstrates fundamental principles of \textbf{quantum computing}, including: 1. \textbf{Superposition}: The Hadamard gate creates an equal probability distribution over basis states. 2. \textbf{Quantum Measurement}: Collapsing a superposition state into a classical outcome. 3. \textbf{Simulation}: Using Qiskit Aer to mimic quantum hardware behavior.
+
+\textbf{Key Takeaways}\\
+- The \textbf{Hadamard transformation} is fundamental to quantum algorithms such as \textbf{Grover's search} and \textbf{Quantum Fourier Transform (QFT)}. - Measurement results \textbf{align with quantum mechanical probabilities}, as expected from the \textbf{Born rule}.
+
+\subsection{References}\label{simulating_quantum_circuit-18-references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Nielsen, M. A., \& Chuang, I. L. (2010). \emph{Quantum Computation and Quantum Information}. Cambridge University Press.
+\item
+  IBM Qiskit Documentation. Available at: \url{https://qiskit.org/documentation/}
+\item
+  Preskill, J. (2018). \emph{Quantum Computing in the NISQ era and beyond}. \emph{Quantum}, \textbf{2}, 79. DOI: \href{https://doi.org/10.22331/q-2018-08-06-79}{10.22331/q-2018-08-06-79}.
+\end{enumerate}
+
+
+\end{document}

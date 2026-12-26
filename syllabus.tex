@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,hyperref,xcolor,fancyhdr}
+\usepackage{listings}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Quantum Computing}
+\fancyhead[R]{Osvaldo L. Santos-Pereira}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\tabularnewline}{\\}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible}
+\begin{document}
+\title{Quantum Computing: Course Syllabus}
+\author{Osvaldo L. Santos-Pereira\\Physics Institute, Universidade Federal do Rio de Janeiro\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} \quad \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{December 2026}\maketitle
+\section{Course description}
+This university-level course connects the mathematical foundations of quantum information with circuit-model computation, algorithmic complexity, physical noise, error correction, and applications. The course emphasizes analytic derivation, direct numerical implementation and independent circuit-simulator verification.
+\section{Prerequisites and learning outcomes}
+Students should know elementary linear algebra, probability, complex numbers and Python. By the end of the course, students should be able to represent and manipulate quantum states, derive circuit operations, compare quantum and classical algorithms under explicit resource models, distinguish ideal from noisy dynamics, and evaluate the evidence for computational advantage.
+\section{Teaching and assessment}
+The proposed format is 24 chapters, organized into six modules. Each developed chapter combines a LaTeX lecture, executable Python experiments, generated artifacts and reproducibility checks. Suggested assessment consists of mathematical exercises, numerical laboratories and a final project comparing an analytic prediction with numerical and circuit-simulator results. No fixed contact-hour allocation is assumed.
+\section{Curriculum}
+\subsection*{Module 1: Mathematical foundations}
+\textbf{01. Classical and reversible computing}\nopagebreak
+\par Boolean algebra, truth tables, logic gates, reversible maps and Toffoli gates.
+
+\textbf{02. Complex vector spaces}\nopagebreak
+\par Linear spaces, bases, complex inner products, norms and orthogonality.
+
+\textbf{03. Operators and tensor products}\nopagebreak
+\par Matrices, adjoints, eigenvalues, spectral decomposition, Kronecker products and Pauli algebra.
+
+\textbf{04. Postulates of quantum mechanics}\nopagebreak
+\par Pure states, observables, Born rule, projective measurement and unitary evolution.
+
+\subsection*{Module 2: Quantum information}
+\textbf{05. Qubits and the Bloch sphere}\nopagebreak
+\par Polarization, state preparation, phases, Bloch coordinates and rotations.
+
+\textbf{06. Quantum gates and circuits}\nopagebreak
+\par Universal gates, controlled operations, circuit matrices, simulation and finite-shot sampling.
+
+\textbf{07. Entanglement and Bell inequalities}\nopagebreak
+\par Schmidt decomposition, Bell states, separability, CHSH and correlations.
+
+\textbf{08. Teleportation and superdense coding}\nopagebreak
+\par Bell measurement, classical communication and circuit-based protocols.
+
+\subsection*{Module 3: Quantum algorithms}
+\textbf{09. Deutsch and Deutsch–Jozsa algorithms}\nopagebreak
+\par Oracles, interference, promises and query complexity.
+
+\textbf{10. Bernstein–Vazirani and Simon algorithms}\nopagebreak
+\par Hidden strings, hidden periods, oracle models and classical comparisons.
+
+\textbf{11. Quantum Fourier transform and phase estimation}\nopagebreak
+\par Discrete Fourier transform, controlled powers, inverse QFT and precision.
+
+\textbf{12. Shor and Grover algorithms}\nopagebreak
+\par Period finding, modular arithmetic, amplitude amplification and scaling.
+
+\textbf{13. Quantum computational complexity}\nopagebreak
+\par BPP, BQP, query and gate complexity, resource accounting and limits of speedup.
+
+\subsection*{Module 4: Noise and fault tolerance}
+\textbf{14. Density matrices and quantum channels}\nopagebreak
+\par Mixed states, partial trace, Kraus operators, CPTP maps and measurements.
+
+\textbf{15. Decoherence and noise models}\nopagebreak
+\par Relaxation, dephasing, depolarization, readout errors and noisy simulation.
+
+\textbf{16. Shor and Steane codes}\nopagebreak
+\par Repetition codes, nine-qubit Shor code, seven-qubit Steane code, recovery and logical fidelity.
+
+\textbf{17. Stabilizer formalism}\nopagebreak
+\par Pauli groups, syndrome tables, logical operators and code-dependent transversal gates.
+
+\textbf{18. Surface codes and fault tolerance}\nopagebreak
+\par Code distance, syndrome decoding, logical error rates and thresholds.
+
+\subsection*{Module 5: Applied quantum computing}
+\textbf{19. Simulation of physical systems}\nopagebreak
+\par Hamiltonian evolution, Trotter formulas, resource scaling and validation.
+
+\textbf{20. VQE and QAOA}\nopagebreak
+\par Parameterized ansatzes, classical optimization, sampling and objective benchmarks.
+
+\textbf{21. Quantum machine learning}\nopagebreak
+\par Feature maps, variational classifiers, classical baselines and evaluation.
+
+\textbf{22. Quantum probabilistic graphical models}\nopagebreak
+\par Classical Bayesian networks as a baseline, quantum graphical states and inference.
+
+\subsection*{Module 6: Advanced topics}
+\textbf{23. Hardware and quantum architectures}\nopagebreak
+\par Superconducting circuits, ion traps, neutral atoms, photonics and compilation constraints.
+
+\textbf{24. Quantum and post-quantum cryptography}\nopagebreak
+\par BB84, quantum key distribution, security models and post-quantum cryptography.
+
+\section{Computational workflow}
+The default workflow uses Python scripts, NumPy for direct numerical computation and Qiskit/Aer for circuit-model validation. Finite-shot samples are statistical estimates rather than state amplitudes. Explicit basis ordering, fixed random seeds where applicable, dependency versions and invariant checks should accompany each completed experiment.
+\section{Core bibliography}
+\begin{enumerate}
+\item Nielsen, M. A., and Chuang, I. L. \textit{Quantum Computation and Quantum Information}. Cambridge University Press (2010). \href{https://doi.org/10.1017/CBO9780511976667}{DOI}.
+\item Watrous, J. \textit{The Theory of Quantum Information}. Cambridge University Press (2018). \href{https://cs.uwaterloo.ca/~watrous/TQI/}{Author's page}.
+\item Mermin, N. D. \textit{Quantum Computer Science: An Introduction}. Cambridge University Press (2007). \href{https://doi.org/10.1017/CBO9780511813870}{DOI}.
+\item Wilde, M. M. \textit{Quantum Information Theory}. Cambridge University Press (2017). \href{https://doi.org/10.1017/9781316809976}{DOI}.
+\item Preskill, J. \textit{Lecture Notes for Physics 229}. Caltech. \href{https://theory.caltech.edu/~preskill/ph229/}{Course notes}.
+\end{enumerate}
+The extended bibliography is maintained in the repository's REFERENCES.md.
+
+\end{document}
