@@ -8,13 +8,13 @@ University-level lectures on quantum computation and information, from mathemati
 
 | Chapter | Subject | Status |
 | --- | --- | --- |
-| 01 | [Classical and reversible computing](cap_01_classical_computing/) | Migrated |
-| 02 | [Complex vector spaces](cap_02_vector_spaces/) | Migrated |
-| 03 | [Operators and tensor products](cap_03_tensor_products/) | Migrated |
+| 01 | [Classical and reversible computing](cap_01_classical_computing/) | Migrated · [PDF](cap_01_classical_computing/lecture.pdf) |
+| 02 | [Complex vector spaces](cap_02_vector_spaces/) | Migrated · [PDF](cap_02_vector_spaces/lecture.pdf) |
+| 03 | [Operators and tensor products](cap_03_tensor_products/) | Migrated · [PDF](cap_03_tensor_products/lecture.pdf) |
 | 04 | [Postulates of quantum mechanics](cap_04_quantum_mechanics/) | Planned |
-| 05 | [Qubits and the Bloch sphere](cap_05_qubits/) | Migrated |
-| 06 | [Quantum gates and circuits](cap_06_quantum_circuits/) | Migrated |
-| 07 | [Entanglement and Bell inequalities](cap_07_entanglement/) | Migrated |
+| 05 | [Qubits and the Bloch sphere](cap_05_qubits/) | Migrated · [PDF](cap_05_qubits/lecture.pdf) |
+| 06 | [Quantum gates and circuits](cap_06_quantum_circuits/) | Migrated · [PDF](cap_06_quantum_circuits/lecture.pdf) |
+| 07 | [Entanglement and Bell inequalities](cap_07_entanglement/) | Migrated · [PDF](cap_07_entanglement/lecture.pdf) |
 | 08 | [Teleportation and superdense coding](cap_08_quantum_protocols/) | Planned |
 | 09 | [Deutsch and Deutsch–Jozsa algorithms](cap_09_deutsch_jozsa/) | Planned |
 | 10 | [Bernstein–Vazirani and Simon algorithms](cap_10_bernstein_vazirani_simon/) | Planned |
@@ -23,20 +23,20 @@ University-level lectures on quantum computation and information, from mathemati
 | 13 | [Quantum computational complexity](cap_13_complexity/) | Planned |
 | 14 | [Density matrices and quantum channels](cap_14_density_matrices/) | Planned |
 | 15 | [Decoherence and noise models](cap_15_quantum_noise/) | Planned |
-| 16 | [Shor and Steane codes](cap_16_quantum_error_correction/) | Migrated |
-| 17 | [Stabilizer formalism](cap_17_stabilizers/) | Migrated |
+| 16 | [Shor and Steane codes](cap_16_quantum_error_correction/) | Migrated · [PDF](cap_16_quantum_error_correction/lecture.pdf) |
+| 17 | [Stabilizer formalism](cap_17_stabilizers/) | Migrated · [PDF](cap_17_stabilizers/lecture.pdf) |
 | 18 | [Surface codes and fault tolerance](cap_18_fault_tolerance/) | Planned |
 | 19 | [Simulation of physical systems](cap_19_quantum_simulation/) | Planned |
 | 20 | [VQE and QAOA](cap_20_variational_algorithms/) | Planned |
 | 21 | [Quantum machine learning](cap_21_quantum_ml/) | Planned |
-| 22 | [Quantum probabilistic graphical models](cap_22_quantum_graphical_models/) | Migrated |
+| 22 | [Quantum probabilistic graphical models](cap_22_quantum_graphical_models/) | Migrated · [PDF](cap_22_quantum_graphical_models/lecture.pdf) |
 | 23 | [Hardware and quantum architectures](cap_23_quantum_hardware/) | Planned |
 | 24 | [Quantum and post-quantum cryptography](cap_24_quantum_cryptography/) | Planned |
 
 
 ## Computational workflow
 
-Each developed chapter contains a LaTeX lecture and standalone Python scripts. Historical notebook text and computation have been migrated; the archived source remains available in [archive/pre-course-restructure](https://github.com/ozsp12/lectures_quantumcomp/tree/archive/pre-course-restructure).
+Each migrated chapter contains a LaTeX lecture, its compiled PDF, and standalone Python scripts. Historical notebook text and computation have been migrated; the archived source remains available in [archive/pre-course-restructure](https://github.com/ozsp12/lectures_quantumcomp/tree/archive/pre-course-restructure).
 
 Create an isolated environment (Python 3.11 or 3.12 recommended):
 

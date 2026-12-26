@@ -6,6 +6,7 @@ Repetition codes, nine-qubit Shor code, seven-qubit Steane code, recovery and lo
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [shor_code_pauli_errors.py](shor_code_pauli_errors.py) | Standalone experiment migrated from the reviewed notebooks. |
 

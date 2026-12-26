@@ -6,6 +6,7 @@ Polarization, state preparation, phases, Bloch coordinates and rotations.
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [polarization_state_inner_products.py](polarization_state_inner_products.py) | Standalone experiment migrated from the reviewed notebooks. |
 

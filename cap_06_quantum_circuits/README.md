@@ -6,6 +6,7 @@ Universal gates, controlled operations, circuit matrices, simulation and finite-
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [cnot_gate_example.py](cnot_gate_example.py) | Standalone experiment migrated from the reviewed notebooks. |
 | [quantum_circuit_example_01.py](quantum_circuit_example_01.py) | Standalone experiment migrated from the reviewed notebooks. |

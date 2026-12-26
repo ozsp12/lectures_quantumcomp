@@ -6,6 +6,7 @@ Pauli groups, syndrome tables, logical operators and code-dependent transversal 
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [transversal_gates_error_injection.py](transversal_gates_error_injection.py) | Standalone experiment migrated from the reviewed notebooks. |
 

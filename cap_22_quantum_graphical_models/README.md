@@ -6,6 +6,7 @@ Classical Bayesian networks as a baseline, quantum graphical states and inferenc
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [classical_bayesian_network_and_qml.py](classical_bayesian_network_and_qml.py) | Standalone experiment migrated from the reviewed notebooks. |
 

@@ -6,6 +6,7 @@ Schmidt decomposition, Bell states, separability, CHSH and correlations.
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [hadamard_cnot_example.py](hadamard_cnot_example.py) | Standalone experiment migrated from the reviewed notebooks. |
 

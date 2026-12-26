@@ -6,6 +6,7 @@ Boolean algebra, truth tables, logic gates, reversible maps and Toffoli gates.
 
 | File | Purpose |
 | --- | --- |
+| [lecture.pdf](lecture.pdf) | Compiled lecture notes. |
 | [lecture.tex](lecture.tex) | Migrated explanatory material and scope. |
 | [classical_logic_gates_extended.py](classical_logic_gates_extended.py) | Standalone experiment migrated from the reviewed notebooks. |
 | [intro_classical_gates.py](intro_classical_gates.py) | Standalone experiment migrated from the reviewed notebooks. |
