@@ -20,105 +20,200 @@
 \date{Dezembro de 2026}
 \maketitle
 \thispagestyle{fancy}
-\section{Proposta do curso}
-Curso de nível universitário que conecta os fundamentos matemáticos da informação quântica à computação por circuitos, à complexidade algorítmica, ao ruído físico, à correção de erros e às aplicações. O curso enfatiza deduções analíticas, implementação numérica e verificação independente por simuladores.
+\textbf{Proposta do curso.} Curso de nível universitário que conecta fundamentos matemáticos e físicos, informação e circuitos quânticos, algoritmos, ruído, correção de erros, aplicações, criptografia e hardware.
 
-\section{Pré-requisitos e objetivos}
-Conhecimentos de álgebra linear, probabilidade, números complexos e Python. Espera-se que o estudante seja capaz de representar e manipular estados quânticos, deduzir operações de circuitos, comparar algoritmos clássicos e quânticos sob modelos explícitos de recursos, distinguir dinâmicas ideais e ruidosas e avaliar evidências de vantagem computacional.
+\textbf{Pré-requisitos e objetivos.} Conhecimentos introdutórios de álgebra linear, probabilidade, números complexos e Python são recomendados. Busca-se desenvolver a capacidade de representar estados e operações quânticas, deduzir circuitos, implementar simulações, compreender o ruído e avaliar algoritmos sob modelos explícitos de recursos.
 
-\section{Metodologia}
-A organização é modular, com aulas temáticas independentes, sem numeração fixa ou carga horária predeterminada. A ementa orienta o percurso e pode ser ampliada ou reorganizada conforme a necessidade didática. Aulas podem combinar notas em LaTeX, experimentos em Python, artefatos e verificações de reprodutibilidade. Exercícios matemáticos, laboratórios numéricos e projetos práticos são formas possíveis de avaliação.
+\textbf{Metodologia.} O curso está organizado em dez módulos. Os tópicos constituem sugestões de aulas, sem numeração, sequência rígida, quantidade fixa ou carga horária predeterminada. Podem ser agrupados, subdivididos e ampliados conforme as dependências conceituais. A programação em Python, NumPy e Qiskit permeia os módulos, em diálogo com deduções analíticas e verificações numéricas.
+
+A avaliação poderá envolver exercícios, laboratórios e projetos. A comparação de algoritmos deve considerar alternativas clássicas, preparação de estados, operações, medidas, ruído e correção de erros; resultados exploratórios exigem validação independente.
 
 \section{Conteúdo programático}
-\subsection*{Módulo 1: Fundamentos matemáticos e computacionais}
-\textbf{Computação clássica e reversível}\nopagebreak
-\par Álgebra booleana, tabelas-verdade, portas lógicas, operações reversíveis e porta Toffoli.
-
-\textbf{Espaços vetoriais complexos}\nopagebreak
-\par Espaços lineares, bases, produtos internos complexos, normas e ortogonalidade.
-
-\textbf{Operadores e produtos tensoriais}\nopagebreak
-\par Matrizes, adjuntos, autovalores, decomposição espectral, produto de Kronecker e álgebra de Pauli.
-
-\textbf{Postulados da mecânica quântica}\nopagebreak
-\par Estados puros, observáveis, regra de Born, medidas projetivas e evolução unitária.
-
-\subsection*{Módulo 2: Informação quântica}
-\textbf{Qubits e esfera de Bloch}\nopagebreak
-\par Polarização, preparação de estados, fases, coordenadas de Bloch e rotações.
-
-\textbf{Portas e circuitos quânticos}\nopagebreak
-\par Portas universais, operações controladas, matrizes de circuitos, simulação e amostragem.
-
-\textbf{Emaranhamento e desigualdades de Bell}\nopagebreak
-\par Decomposição de Schmidt, estados de Bell, separabilidade, CHSH e correlações.
-
-\textbf{Teletransporte e codificação superdensa}\nopagebreak
-\par Medidas na base de Bell, comunicação clássica e protocolos implementados por circuitos.
-
-\subsection*{Módulo 3: Algoritmos quânticos}
-\textbf{Algoritmos de Deutsch e Deutsch--Jozsa}\nopagebreak
-\par Oráculos, interferência, problemas com promessa e complexidade de consultas.
-
-\textbf{Algoritmos de Bernstein--Vazirani e Simon}\nopagebreak
-\par Sequências ocultas, periodicidade, modelos de oráculos e comparação clássica.
-
-\textbf{Transformada de Fourier quântica e estimação de fase}\nopagebreak
-\par Transformada discreta de Fourier, potências controladas, QFT inversa e precisão.
-
-\textbf{Algoritmos de Shor e Grover}\nopagebreak
-\par Determinação de períodos, aritmética modular, amplificação de amplitudes e escalabilidade.
-
-\textbf{Complexidade computacional quântica}\nopagebreak
-\par BPP, BQP, complexidade de consultas e portas, contabilização de recursos e limites de aceleração.
-
-\subsection*{Módulo 4: Ruído e correção de erros}
-\textbf{Matrizes densidade e canais quânticos}\nopagebreak
-\par Estados mistos, traço parcial, operadores de Kraus, mapas CPTP e medidas.
-
-\textbf{Decoerência e modelos de ruído}\nopagebreak
-\par Relaxação, defasagem, despolarização, erros de leitura e simulação ruidosa.
-
-\textbf{Códigos de Shor e Steane}\nopagebreak
-\par Códigos de repetição, código de Shor de nove qubits, código de Steane de sete qubits, recuperação e fidelidade lógica.
-
-\textbf{Formalismo de estabilizadores}\nopagebreak
-\par Grupos de Pauli, tabelas de síndromes, operadores lógicos e portas transversais dependentes do código.
-
-\textbf{Códigos de superfície e tolerância a falhas}\nopagebreak
-\par Distância de código, decodificação de síndromes, taxas de erro lógico e limiares.
-
-\subsection*{Módulo 5: Computação quântica aplicada}
-\textbf{Simulação de sistemas físicos}\nopagebreak
-\par Evolução hamiltoniana, fórmulas de Trotter, escalabilidade de recursos e validação.
-
-\textbf{VQE e QAOA}\nopagebreak
-\par Ansätze parametrizados, otimização clássica, amostragem e comparação de funções objetivo.
-
-\textbf{Aprendizado de máquina quântico}\nopagebreak
-\par Mapas de atributos, classificadores variacionais, referências clássicas e avaliação.
-
-\textbf{Modelos gráficos probabilísticos quânticos}\nopagebreak
-\par Redes bayesianas clássicas como referência, estados gráficos quânticos e inferência.
-
-\subsection*{Módulo 6: Tópicos avançados}
-\textbf{Hardware e arquiteturas quânticas}\nopagebreak
-\par Circuitos supercondutores, íons aprisionados, átomos neutros, fotônica e restrições de compilação.
-
-\textbf{Criptografia quântica e pós-quântica}\nopagebreak
-\par BB84, distribuição quântica de chaves, modelos de segurança e criptografia pós-quântica.
-
-\section{Ambiente computacional}
-O fluxo de trabalho emprega scripts Python, NumPy para cálculo numérico direto e Qiskit/Aer para validação de circuitos. Contagens com número finito de medidas são estimativas estatísticas, não amplitudes. Os experimentos devem explicitar a ordenação da base, sementes aleatórias quando aplicáveis, versões de dependências e testes de invariantes.
-
+\subsection*{Módulo 1: Fundamentos da computação clássica}
+Modelos clássicos de computação, representação da informação e reversibilidade.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Sistemas binários, representação e codificação da informação.
+\item Álgebra booleana, tabelas-verdade e portas lógicas.
+\item Circuitos combinacionais.
+\item Máquinas de Turing e computabilidade.
+\item Complexidade clássica: classes P e NP.
+\item Computação reversível e mapas reversíveis.
+\item Portas de Toffoli e Fredkin.
+\item Entropia de Shannon.
+\item Princípio de Landauer.
+\end{itemize}
+\clearpage
+\subsection*{Módulo 2: Fundamentos matemáticos}
+Ferramentas de álgebra linear e teoria de operadores para descrever sistemas quânticos.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Números complexos.
+\item Espaços vetoriais complexos e espaços de Hilbert.
+\item Bases, normas, produtos internos e ortogonalidade.
+\item Notação de Dirac.
+\item Operadores lineares, adjuntos e matrizes.
+\item Operadores hermitianos e unitários.
+\item Autovalores, autovetores e decomposição espectral.
+\item Funções de operadores.
+\item Decomposição em valores singulares (SVD).
+\item Decomposição de Schmidt.
+\item Matrizes e álgebra de Pauli.
+\item Produtos tensoriais e de Kronecker.
+\item Grupos SU(2) e SU(N).
+\end{itemize}
+\subsection*{Módulo 3: Fundamentos da mecânica quântica}
+Princípios físicos e estrutura dos estados, das medidas e da dinâmica quântica.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Postulados da mecânica quântica.
+\item Estados quânticos, observáveis e estados puros.
+\item Superposição, fases e interferência.
+\item Regra de Born e medidas projetivas.
+\item Operadores de projeção e medidas generalizadas (POVMs).
+\item Relações de incerteza.
+\item Equação de Schrödinger e evolução temporal unitária.
+\item Spin e momento angular.
+\item Sistemas quânticos compostos.
+\item Emaranhamento, separabilidade e estados de Bell.
+\item Paradoxo EPR e desigualdades de Bell (CHSH).
+\end{itemize}
+\clearpage
+\subsection*{Módulo 4: Informação e circuitos quânticos}
+Representação de informação quântica, operações elementares e protocolos implementados por circuitos.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Bits, qubits e qudits.
+\item Esfera de Bloch, polarização, preparação de estados e rotações.
+\item Portas quânticas elementares e portas controladas.
+\item Universalidade, síntese e representação matricial de portas e circuitos.
+\item Circuitos quânticos e programação com Qiskit.
+\item Medidas intermediárias, circuitos dinâmicos e amostragem.
+\item Tomografia de estados quânticos.
+\item Teorema da não clonagem.
+\item Teletransporte quântico, medidas na base de Bell e comunicação clássica.
+\item Codificação superdensa.
+\item Entropia quântica, informação mútua, limite de Holevo e teoremas de comunicação.
+\item Simulação clássica de circuitos com NumPy e análise de escalabilidade.
+\end{itemize}
+\subsection*{Módulo 5: Algoritmos quânticos}
+Construção, análise de recursos e comparação com algoritmos clássicos.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Paralelismo quântico, interferência e oráculos.
+\item Phase kickback.
+\item Algoritmos de Deutsch e Deutsch--Jozsa: problemas com promessa.
+\item Algoritmo de Bernstein--Vazirani e sequências ocultas.
+\item Algoritmo de Simon e periodicidade oculta.
+\item Transformada de Fourier quântica (QFT), transformada discreta e QFT inversa.
+\item Estimação de fase quântica (QPE), potências controladas e precisão.
+\item Algoritmo de Shor, aritmética modular e determinação de períodos.
+\item Algoritmo de Grover e busca não estruturada.
+\item Amplificação e estimação de amplitudes.
+\item Algoritmo HHL para sistemas lineares.
+\item Caminhadas quânticas.
+\item Processamento quântico de sinais (QSP).
+\item Transformação quântica de valores singulares (QSVT).
+\item Classes BPP, BQP e QMA.
+\item Complexidade de consultas e portas, contabilização de recursos e vantagem quântica.
+\end{itemize}
+\clearpage
+\subsection*{Módulo 6: Ruído e correção de erros}
+Formalismo de sistemas abertos, caracterização do ruído e proteção da informação quântica.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Matrizes densidade, estados puros e mistos e traço parcial.
+\item Entropia de von Neumann.
+\item Fidelidade e distância de traço.
+\item Canais quânticos e operadores de Kraus: mapas CPTP.
+\item Sistemas quânticos abertos e equação mestra de Lindblad.
+\item Decoerência e dissipação: relaxação, defasagem, despolarização e erros de leitura.
+\item Simulação ruidosa e mitigação de erros.
+\item Randomized benchmarking.
+\item Códigos de repetição, Shor e Steane.
+\item Formalismo de estabilizadores, grupos de Pauli e extração de síndromes.
+\item Simulação clássica de circuitos de Clifford.
+\item Operadores lógicos, recuperação, fidelidade lógica e portas transversais.
+\item Códigos de superfície: distância, decodificação, taxas de erro lógico e limiares.
+\item Computação tolerante a falhas e destilação de estados mágicos.
+\end{itemize}
+\subsection*{Módulo 7: Simulação e otimização quântica}
+Simulação de sistemas físicos e algoritmos variacionais para problemas científicos e de otimização.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Simulação de sistemas físicos e evolução de Hamiltonianos.
+\item Fórmulas de Trotter--Suzuki.
+\item Segunda quantização.
+\item Transformações de Jordan--Wigner e Bravyi--Kitaev.
+\item Simulação de sistemas fermiônicos.
+\item Redes tensoriais e simulação clássica.
+\item Circuitos parametrizados e ansätze.
+\item Algoritmos híbridos clássico-quânticos.
+\item Variational Quantum Eigensolver (VQE).
+\item Quantum Approximate Optimization Algorithm (QAOA).
+\item Otimização clássica, amostragem e comparação de funções objetivo.
+\item Recozimento quântico (quantum annealing).
+\item Aplicações em física, química e ciência dos materiais.
+\item Escalabilidade, contabilização de recursos e validação numérica.
+\end{itemize}
+\clearpage
+\subsection*{Módulo 8: Aprendizado de máquina quântico (Quantum Machine Learning)}
+Estudo crítico de técnicas quânticas de aprendizado e de suas comparações com abordagens clássicas.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Codificação de dados clássicos em estados quânticos e custo de carregamento.
+\item Mapas de atributos quânticos (quantum feature maps).
+\item Kernels quânticos.
+\item Classificadores variacionais.
+\item Redes neurais quânticas.
+\item Máquinas de vetores de suporte quânticas (QSVM).
+\item Modelos generativos quânticos.
+\item Redes bayesianas clássicas, modelos gráficos probabilísticos quânticos, estados gráficos e inferência.
+\item Diferenciação de circuitos e regra de parameter-shift.
+\item Expressividade, capacidade de generalização e barren plateaus.
+\item Referências clássicas, avaliação de modelos e evidência de vantagem computacional.
+\end{itemize}
+\subsection*{Módulo 9: Criptografia quântica e pós-quântica}
+Impacto da computação quântica na segurança da informação e protocolos de comunicação quântica.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Fundamentos da criptografia clássica.
+\item Impacto dos algoritmos de Shor e Grover.
+\item Distribuição quântica de chaves (QKD).
+\item Protocolos BB84 e E91 e modelos de segurança.
+\item Geradores quânticos de números aleatórios.
+\item Criptografia pós-quântica.
+\item Criptografia pós-quântica baseada em reticulados.
+\item Redes quânticas e repetidores quânticos.
+\item Internet quântica.
+\end{itemize}
+\clearpage
+\subsection*{Módulo 10: Hardware e arquiteturas quânticas}
+Plataformas físicas, modelos de computação, controle e integração entre circuitos e dispositivos.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item Circuitos supercondutores.
+\item Íons aprisionados.
+\item Átomos neutros.
+\item Computação quântica fotônica.
+\item Qubits de spin.
+\item Computação quântica topológica.
+\item Computação baseada em medidas.
+\item Computação quântica adiabática.
+\item Controle quântico e pulsos eletromagnéticos.
+\item Calibração e caracterização de dispositivos.
+\item Compilação, transpilação e restrições de hardware.
+\item Escalabilidade e estimativa de recursos físicos e lógicos.
+\item Perspectivas tecnológicas.
+\end{itemize}
 \section{Bibliografia básica}
 \begin{enumerate}
-\item Nielsen, M. A., and Chuang, I. L. \textit{Quantum Computation and Quantum Information}. Cambridge University Press (2010). \href{https://doi.org/10.1017/CBO9780511976667}{DOI}.
-\item Watrous, J. \textit{The Theory of Quantum Information}. Cambridge University Press (2018). \href{https://cs.uwaterloo.ca/~watrous/TQI/}{Página do autor}.
+\setlength{\itemsep}{2pt}
+\item Nielsen, M. A.; Chuang, I. L. \textit{Quantum Computation and Quantum Information}. Cambridge University Press (2010). \href{https://doi.org/10.1017/CBO9780511976667}{DOI}.
 \item Mermin, N. D. \textit{Quantum Computer Science: An Introduction}. Cambridge University Press (2007). \href{https://doi.org/10.1017/CBO9780511813870}{DOI}.
+\item Watrous, J. \textit{The Theory of Quantum Information}. Cambridge University Press (2018). \href{https://cs.uwaterloo.ca/~watrous/TQI/}{Página do autor}.
 \item Wilde, M. M. \textit{Quantum Information Theory}. Cambridge University Press (2017). \href{https://doi.org/10.1017/9781316809976}{DOI}.
 \item Preskill, J. \textit{Lecture Notes for Physics 229}. Caltech. \href{https://theory.caltech.edu/~preskill/ph229/}{Notas de aula}.
 \end{enumerate}
-A bibliografia complementar encontra-se no arquivo REFERENCES.md do repositório.
-
+A bibliografia complementar está em \href{https://github.com/ozsp12/lectures_quantumcomp/blob/main/REFERENCES.md}{\texttt{REFERENCES.md}}.
 \end{document}

@@ -6,14 +6,18 @@ Curso de nível universitário sobre os fundamentos matemáticos e físicos da c
 
 ## Módulos
 
-1. [Fundamentos matemáticos e computacionais](modulos/fundamentos/)
-2. [Informação quântica](modulos/informacao_quantica/)
-3. [Algoritmos quânticos](modulos/algoritmos_quanticos/)
-4. [Ruído e correção de erros](modulos/ruido_correcao_erros/)
-5. [Computação quântica aplicada](modulos/aplicacoes/)
-6. [Tópicos avançados](modulos/topicos_avancados/)
+1. [Fundamentos da computação clássica](modulos/computacao_classica/)
+2. [Fundamentos matemáticos](modulos/fundamentos_matematicos/)
+3. [Fundamentos da mecânica quântica](modulos/mecanica_quantica/)
+4. [Informação e circuitos quânticos](modulos/informacao_quantica/)
+5. [Algoritmos quânticos](modulos/algoritmos_quanticos/)
+6. [Ruído e correção de erros](modulos/ruido_correcao_erros/)
+7. [Simulação e otimização quântica](modulos/simulacao_otimizacao/)
+8. [Aprendizado de máquina quântico (Quantum Machine Learning)](modulos/aprendizado_maquina_quantico/)
+9. [Criptografia quântica e pós-quântica](modulos/criptografia/)
+10. [Hardware e arquiteturas quânticas](modulos/hardware_arquiteturas/)
 
-As aulas são independentes e organizadas por tema, sem numeração fixa. A ementa é um guia, não uma sequência obrigatória. A documentação do curso é em português; as notas anteriores em inglês permanecem disponíveis como material de apoio.
+Cada módulo contém sugestões de aulas, sem numeração nem sequência obrigatória. Os temas podem ser agrupados, subdivididos e ampliados conforme as dependências conceituais. Somente aulas com material existente possuem pasta própria. As notas anteriores em inglês estão preservadas como apoio.
 
 ## Ambiente computacional
 
