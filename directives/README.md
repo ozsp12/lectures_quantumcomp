@@ -1,3 +1,3 @@
-# Editorial workflow
+# Diretrizes editoriais
 
-Derive each concept analytically, implement it in NumPy when appropriate, then compare with a circuit simulator. Document the mathematical assumptions in LaTeX, save reproducible outputs and tests, and only mark a chapter complete after validation.
+Cada aula aborda um tema independente. Desenvolva a teoria com rigor, introduza e numere as equações, apresente referências e, quando pertinente, implemente o cálculo em NumPy e compare com um simulador de circuitos. Inclua resultados reproduzíveis e testes. A organização por módulos admite novos temas sem renumerar aulas anteriores.

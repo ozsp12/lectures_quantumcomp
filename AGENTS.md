@@ -1,3 +1,9 @@
-# Course maintenance
+# Diretrizes do curso
 
-Use English, numbered chapters, standalone Python scripts and LaTeX notes. Never treat a migrated exploratory example as verified without execution and numerical checks. Use explicit ket ordering, distinguish amplitudes from counts, and record seeds and versions. Preserve historical material on the archive branch; do not add notebooks. Place supplied figures in assets/ and reproducible outputs in artifacts/. Maintain syllabus and root README when changing curriculum.
+- Use português brasileiro na documentação e nas aulas. Preserve títulos bibliográficos originais e identificadores de código quando necessário.
+- Organize as aulas em `modulos/<tema>/<aula>/`, com nomes descritivos, em minúsculas, sem numeração.
+- Não imponha uma quantidade fixa de aulas. Atualize o índice do módulo e a ementa quando necessário.
+- Use LaTeX/PDF para as notas, scripts Python independentes para experimentos, `assets/` para figuras e `artifacts/` para resultados.
+- Declare a convenção de ordenação dos qubits; diferencie amplitudes, probabilidades e contagens.
+- Exija validação analítica e numérica, sementes e versões quando aplicável; não confunda código exploratório com resultado validado.
+- Preserve os materiais anteriores e o histórico do Git.
